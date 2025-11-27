@@ -1,8 +1,5 @@
 package org.example;
 
-import org.example.Usuario;
-import org.example.HibernateUtil;
-
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -12,60 +9,78 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Crear usuario
-        //crearUsuario("Juan Pérez", "juan@email.com", 25);
-        //crearUsuario("María García", "maria@email.com", 30);
+        // Crear Libro
+        //crearLibro("La casa", "Pedro España", 1993);
+        //crearLibro("La lancha de paco", "Pedro España", 1993);
+        //crearLibro("La aventura", "Pedro España", 1993);
 
-        // Leer usuarios
-        listarUsuarios();
+        // Leer Libros solo Titulo
+        //listarLibrosSoloTitulos();
 
-        // Actualizar usuario
-        //actualizarUsuario(1L, "Juan Pérez Actualizado");
+        // Leer Libro por Id
+        //listarLibroPorId(1L);
+
+        // Actualizar libro
+        //actualizarLibro(2L, "Pedro Adventures");
 
         // Eliminar usuario
-        //eliminarUsuario(2L);
+        //eliminarLibro(2L);
 
         // Cerrar SessionFactory
         HibernateUtil.shutdown();
     }
-
     // CREATE
-    public static void crearUsuario(String nombre, String email, int edad) {
+    public static void crearLibro(String titulo, String autor, int año) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
 
-            Usuario usuario = new Usuario(nombre, email, edad);
-            session.persist(usuario);
+            Libro libro = new Libro(titulo, autor, año);
+            session.persist(libro);
 
             transaction.commit();
-            System.out.println("Usuario creado: " + usuario);
+            System.out.println("Usuario creado: " + libro);
         } catch (Exception e) {
             if (transaction != null) transaction.rollback();
             e.printStackTrace();
         }
     }
 
-    // READ
-    public static void listarUsuarios() {
+    // READ TITULO
+    public static void listarLibrosSoloTitulos() {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            List<Usuario> usuarios = session.createQuery("FROM Usuario", Usuario.class).list();
-            System.out.println("\n=== Lista de Usuarios ===");
-            usuarios.forEach(System.out::println);
+            List<String> titulo = session.createQuery("SELECT titulo FROM Libro", String.class).list();
+            System.out.println("\n=== Lista de Titulos ===");
+            titulo.forEach(System.out::println);
+        }
+    }
+
+    // READ TITULO
+    public static void listarLibroPorId(Long id) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            List<Libro> libros = session.createQuery("FROM Libro", Libro.class).list();
+            Libro libro = session.get(Libro.class, id);
+            if (libro != null) {
+                System.out.println("\n=== Caracteristicas del Libro ===");
+                System.out.println(libro);
+
+
+
+            }
         }
     }
 
     // UPDATE
-    public static void actualizarUsuario(Long id, String nuevoNombre) {
+    public static void actualizarLibro(Long id, String nuevoTitulo) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
 
-            Usuario usuario = session.get(Usuario.class, id);
-            if (usuario != null) {
-                usuario.setNombre(nuevoNombre);
-                session.merge(usuario);
-                System.out.println("Usuario actualizado: " + usuario);
+            Libro libro = session.get(Libro.class, id);
+            if (libro != null) {
+                libro.setTitulo(nuevoTitulo);
+                session.merge(libro);
+                System.out.println("Usuario actualizado: " + libro);
             }
 
             transaction.commit();
@@ -76,14 +91,14 @@ public class Main {
     }
 
     // DELETE
-    public static void eliminarUsuario(Long id) {
+    public static void eliminarLibro(Long id) {
         Transaction transaction = null;
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             transaction = session.beginTransaction();
 
-            Usuario usuario = session.get(Usuario.class, id);
-            if (usuario != null) {
-                session.remove(usuario);
+            Libro libro = session.get(Libro.class, id);
+            if (libro != null) {
+                session.remove(libro);
                 System.out.println("Usuario eliminado con ID: " + id);
             }
 

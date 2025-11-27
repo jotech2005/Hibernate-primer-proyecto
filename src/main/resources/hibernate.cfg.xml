@@ -6,7 +6,7 @@
     <session-factory>
         <!-- Configuración de la base de datos -->
         <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/colegio</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3727/colegio</property>
         <property name="hibernate.connection.username">root</property>
         <property name="hibernate.connection.password">RootPass123!</property>
 
@@ -21,6 +21,6 @@
         <property name="hibernate.hbm2ddl.auto">update</property>
 
         <!-- Mapeo de entidades -->
-        <mapping class="org.example.Usuario"/>
+        <mapping class="org.example.Libro"/>
     </session-factory>
 </hibernate-configuration>
